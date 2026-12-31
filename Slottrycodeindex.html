@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Fortune Slots - 招財進寶</title>
+  <style>
+    :root {
+      --crimson: #8b0000;
+      --deep-red: #4a0000;
+      --gold: #ffd700;
+      --gold-dark: #b8860b;
+      --cream: #fff8dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at center, var(--crimson) 0%, var(--deep-red) 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      user-select: none;
+    }
+
+    .machine {
+      background: linear-gradient(180deg, #6b0000 0%, #3a0000 100%);
+      border: 6px solid var(--gold);
+      border-radius: 24px;
+      box-shadow: 0 0 35px rgba(255, 215, 0, 0.35), inset 0 0 20px rgba(0, 0, 0, 0.8);
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .header {
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      color: var(--gold);
+      font-size: 1.65rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    .header p {
+      font-size: 0.85rem;
+      color: #f5deb3;
+      margin-top: 4px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.45);
+      border: 2px solid var(--gold-dark);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: #e6c27a;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--gold);
+    }
+
+    .reels-frame {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #1c0000;
+      border: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 0 18px #000;
+    }
+
+    .reel {
+      background: linear-gradient(180deg, #fffbe6 0%, #ffe89e 50%, #fffbe6 100%);
+      border: 2px solid var(--gold-dark);
+      border-radius: 10px;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+      box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.25), inset 0 -6px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .reel.spinning {
+      animation: pulse 0.15s infinite alternate;
+    }
+
+    .reel.win {
+      box-shadow: 0 0 20px var(--gold), inset 0 0 12px var(--gold);
+      border-color: #fff;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(0.96); }
+      to { transform: scale(1.03); }
+    }
+
+    .message {
+      min-height: 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--gold);
+      margin-bottom: 14px;
+      text-shadow: 0 1px 4px #000;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: transform 0.1s, filter 0.15s;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-bet {
+      background: #2b0000;
+      color: var(--gold);
+      border: 2px solid var(--gold-dark);
+      padding: 12px 14px;
+      font-size: 0.95rem;
+    }
+
+    .btn-spin {
+      background: linear-gradient(180deg, #ffe44d 0%, #d49b00 100%);
+      color: #4a0000;
+      border: 2px solid #fff3a1;
+      padding: 14px 32px;
+      font-size: 1.2rem;
+      flex: 1;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .paytable {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--gold-dark);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.8rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .paytable div {
+      display: flex;
+      justify-content: space-between;
+      padding: 2px 6px;
+      background: rgba(255, 215, 0, 0.08);
+      border-radius: 6px;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-small {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--cream);
+      border: 1px solid var(--gold-dark);
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 12px;
+      font-size: 0.7rem;
+      color: #cfa96e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="machine">
+    <div class="header">
+      <h1>🐉 招財進寶 FORTUNE SLOTS 🏮</h1>
+      <p>Match 3 Lucky Symbols to Win!</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat-box">
+        <span class="stat-label">Coins</span>
+        <span class="stat-value" id="coins">1000</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Bet</span>
+        <span class="stat-value" id="bet">50</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Last Win</span>
+        <span class="stat-value" id="lastWin">0</span>
+      </div>
+    </div>
+
+    <div class="reels-frame">
+      <div class="reel" id="reel0">🐉</div>
+      <div class="reel" id="reel1">🧧</div>
+      <div class="reel" id="reel2">🏮</div>
+    </div>
+
+    <div class="message" id="message">Good Luck! Press SPIN to start.</div>
+
+    <div class="controls">
+      <button class="btn-bet" id="betDown" onclick="changeBet(-10)">-10</button>
+      <button class="btn-spin" id="spinBtn" onclick="spin()">SPIN</button>
+      <button class="btn-bet" id="betUp" onclick="changeBet(10)">+10</button>
+    </div>
+
+    <div class="paytable">
+      <div><span>🐉🐉🐉</span> <strong>50x</strong></div>
+      <div><span>🧧🧧🧧</span> <strong>25x</strong></div>
+      <div><span>🏮🏮🏮</span> <strong>15x</strong></div>
+      <div><span>🪙🪙🪙</span> <strong>10x</strong></div>
+      <div><span>🧨🧨🧨</span> <strong>8x</strong></div>
+      <div><span>🍊🍊🍊</span> <strong>5x</strong></div>
+      <div style="grid-column: span 2; justify-content: center; gap: 10px;">
+        <span>Any Two Matching Symbols</span> <strong>2x</strong>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <button class="btn-small" id="soundToggle" onclick="toggleSound()">🔊 Sound: ON</button>
+      <button class="btn-small" onclick="resetCoins()">🔄 Refill Coins</button>
+      <button class="btn-small" onclick="downloadGame()">⬇️ Download Game</button>
+    </div>
+
+    <div class="disclaimer">
+      For entertainment purposes only. Virtual coins have no real-world monetary value.
+    </div>
+  </div>
+
+  <script>
+    const SYMBOLS = [
+      { icon: '🐉', mult: 50, weight: 2 },
+      { icon: '🧧', mult: 25, weight: 4 },
+      { icon: '🏮', mult: 15, weight: 6 },
+      { icon: '🪙', mult: 10, weight: 8 },
+      { icon: '🧨', mult: 8,  weight: 10 },
+      { icon: '🍊', mult: 5,  weight: 14 }
+    ];
+
+    const SYMBOL_POOL = [];
+    SYMBOLS.forEach(s => {
+      for (let i = 0; i < s.weight; i++) {
+        SYMBOL_POOL.push(s);
+      }
+    });
+
+    let coins = 1000;
+    let bet = 50;
+    let spinning = false;
+    let soundEnabled = true;
+
+    const coinsEl = document.getElementById('coins');
+    const betEl = document.getElementById('bet');
+    const lastWinEl = document.getElementById('lastWin');
+    const msgEl = document.getElementById('message');
+    const spinBtn = document.getElementById('spinBtn');
+    const reels = [
+      document.getElementById('reel0'),
+      document.getElementById('reel1'),
+      document.getElementById('reel2')
+    ];
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playTone(freq, duration, type = 'sine', delay = 0) {
+      if (!soundEnabled) return;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + duration);
+    }
+
+    function playWinFanfare(bigWin) {
+      const notes = bigWin ? [523, 587, 659, 784, 880, 1046] :[523, 659, 784];
+      notes.forEach((n, idx) => playTone(n, 0.25, 'triangle', idx * 0.09));
+    }
+
+    function updateUI() {
+      coinsEl.textContent = coins;
+      betEl.textContent = bet;
+    }
+
+    function changeBet(amount) {
+      if (spinning) return;
+      const nextBet = bet + amount;
+      if (nextBet >= 10 && nextBet <= 500) {
+        bet = nextBet;
+        playTone(440, 0.08, 'sine');
+        updateUI();
+      }
+    }
+
+    function getRandomSymbol() {
+      return SYMBOL_POOL[Math.floor(Math.random() * SYMBOL_POOL.length)];
+    }
+
+    function spin() {
+      if (spinning) return;
+      if (coins < bet) {
+        msgEl.textContent = 'Not enough coins! Click "Refill Coins".';
+        playTone(180, 0.25, 'sawtooth');
+        return;
+      }
+
+      spinning = true;
+      spinBtn.disabled = true;
+      coins -= bet;
+      lastWinEl.textContent = '0';
+      msgEl.textContent = 'Spinning... 祝你好運!';
+      updateUI();
+
+      reels.forEach(r => {
+r.classList.remove('win');
+r.classList.add('spinning');
+});
+const finalSymbols = [getRandomSymbol(), getRandomSymbol(), getRandomSymbol()];
+const stopTimes = [900, 1400, 1900];
+stopTimes.forEach((time, index) => {
+const interval = setInterval(() => {
+reels[index].textContent = getRandomSymbol().icon;
+if (index === 0) playTone(300 + Math.random() * 150, 0.04, 'square');
+}, 70);
+setTimeout(() => {
+clearInterval(interval);
+reels[index].textContent = finalSymbols[index].icon;
+reels[index].classList.remove('spinning');
+playTone(220, 0.12, 'triangle');
+if (index === 2) {
+evaluateWin(finalSymbols);
+spinning = false;
+spinBtn.disabled = false;
+}
+}, time);
+});
+}
+function evaluateWin(results) {
+const [s1, s2, s3] = results;
+let winAmount = 0;
+if (s1.icon === s2.icon && s2.icon === s3.icon) {
+winAmount = bet * s1.mult;
+reels.forEach(r => r.classList.add('win'));
+msgEl.textContent = '🎉 JACKPOT! 3x ' + s1.icon + ' (+' + winAmount + ' Coins!)';
+playWinFanfare(true);
+} else if (s1.icon === s2.icon || s2.icon === s3.icon || s1.icon === s3.icon) {
+winAmount = bet * 2;
+if (s1.icon === s2.icon) { reels[0].classList.add('win'); reels[1].classList.add('win'); }
+if (s2.icon === s3.icon) { reels[1].classList.add('win'); reels[2].classList.add('win'); }
+if (s1.icon === s3.icon) { reels[0].classList.add('win'); reels[2].classList.add('win'); }
+msgEl.textContent = '✨ Lucky Pair! (+' + winAmount + ' Coins)';
+playWinFanfare(false);
+} else {
+msgEl.textContent = 'Try again! Fortune awaits.';
+}
+if (winAmount > 0) {
+coins += winAmount;
+lastWinEl.textContent = winAmount;
+updateUI();
+}
+}
+function toggleSound() {
+soundEnabled = !soundEnabled;
+document.getElementById('soundToggle').textContent = soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+}
+function resetCoins() {
+if (spinning) return;
+coins = 1000;
+lastWinEl.textContent = 0;
+msgEl.textContent = 'Coins refilled to 1000! 恭喜發財!';
+playWinFanfare(false);
+updateUI();
+}
+function downloadGame() {
+const htmlContent = '\n' + document.documentElement.outerHTML;
+const blob = new Blob([htmlContent], { type: 'text/html' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = 'chinese-fortune-slots.html';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
